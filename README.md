@@ -52,6 +52,8 @@ TELEGRAM_CHAT_ID=your_chat_id
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
+GitHub Actions ile otomatik çalıştırmak için aynı değerleri depo ayarlarında **Settings → Secrets and variables → Actions** bölümüne şu secret adlarıyla ekleyin: `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` ve `GEMINI_API_KEY`.
+
 ### 3. Telegram Chat ID Bulma
 Eğer Chat ID'nizi bilmiyorsanız yardımcı aracı kullanabilirsiniz:
 ```bash
