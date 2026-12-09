@@ -8,7 +8,16 @@
 
 > **Yapay Zeka Destekli, Semantik Filtrelemeli Otomatik Savunma Haberleri Takip Sistemi**
 
-Bu proje, dünya çapındaki 15 seçkin savunma sanayii haber sitesini anlık olarak takip eder, Google News RSS üzerinden verileri çeker ve **Gemini AI** kullanarak haberlerin içeriğini analiz eder. Sadece "yeni ve gerçekten farklı" olan haberleri seçerek Telegram üzerinden size ulaştırır.
+Bu proje, Amerika, Avrupa, Asya-Pasifik ve Orta Doğu'dan 16 savunma sanayii haber kaynağını takip eder. Önce kaynakların resmi RSS akışlarını kullanır; akış yoksa veya erişilemiyorsa Google News RSS yedeğine geçer. Yeni haberleri Telegram üzerinden size ulaştırır.
+
+Kaynak adları, bölgeleri ve RSS adresleri `agent.py` içindeki `SOURCES` yapılandırmasındadır. Telegram mesajlarında her haberin yanında bölge etiketi gösterilir.
+
+- **Amerika:** Defense News, Breaking Defense, The War Zone, Defense One
+- **Avrupa:** Army Recognition, Naval News, Janes, Defence24
+- **Asya-Pasifik:** SCMP, IDRW, Asian Military Review, The Defense Post
+- **Orta Doğu:** Israel Defense, Shephard Media, Al-Monitor, TASS
+
+RSS'ten yayın tarihi olmayan veya son 48 saatten eski haberler elenir. Resmi akış bulunamadığında Google News sorgusu kaynağın alan adıyla sınırlandırılır.
 
 ---
 
@@ -26,7 +35,7 @@ Bu proje, dünya çapındaki 15 seçkin savunma sanayii haber sitesini anlık ol
 
 ![Logic Flow](file:///Users/hamzakursatakburak/.gemini/antigravity/brain/c4366152-785a-4dc4-9eb2-88e10986e0c9/defense_agent_logic_flow_1774053355568.png)
 
-1. **Toplama:** 15 elite savunma sitesinden RSS beslemeleri çekilir.
+1. **Toplama:** 16 savunma haber kaynağının RSS beslemeleri çekilir.
 2. **Analiz:** Her haber için Gemini Embedding üretilir.
 3. **Karşılaştırma:** Mevcut hafızadaki haberlerle benzerlik skoru hesaplanır.
 4. **Filtreleme:** Benzerlik eşiği (default: 0.85) altındaysa haber "yeni" kabul edilir.
